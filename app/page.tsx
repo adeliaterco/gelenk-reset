@@ -21,7 +21,7 @@ export default function GelenksResetPage() {
   useEffect(() => {
     const script = document.createElement("script")
     script.src =
-      "https://scripts.converteai.net/9c43125c-42f3-489c-b79f-8814b94ee357/players/69259aeab4565a02eb38542b/v4/player.js"
+      "https://scripts.converteai.net/15be01a4-4462-4736-aeb9-b95eda21b8b8/players/6926014788d49382e1309e98/v4/player.js"
     script.async = true
     document.head.appendChild(script)
 
@@ -64,7 +64,7 @@ export default function GelenksResetPage() {
         {/* Video Section - Vturb Player */}
         <div className="mb-8 flex justify-center">
           <vturb-smartplayer
-            id="vid-69259aeab4565a02eb38542b"
+            id="vid-6926014788d49382e1309e98"
             style={{ display: "block", margin: "0 auto", width: "100%", maxWidth: "400px" }}
           />
         </div>
