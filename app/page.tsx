@@ -3,7 +3,7 @@
 import type React from "react"
 
 import { Star } from "lucide-react"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 
 declare global {
   namespace JSX {
@@ -16,6 +16,8 @@ declare global {
 }
 
 export default function GelenksResetPage() {
+  const [viewerCount, setViewerCount] = useState(592)
+
   useEffect(() => {
     const script = document.createElement("script")
     script.src =
@@ -28,6 +30,21 @@ export default function GelenksResetPage() {
         document.head.removeChild(script)
       }
     }
+  }, [])
+
+  useEffect(() => {
+    const updateViewerCount = () => {
+      setViewerCount((prev) => {
+        const change = Math.random() > 0.5 ? 1 : -1
+        const variation = Math.floor(Math.random() * 3) + 1
+        const newCount = prev + change * variation
+        return Math.max(580, Math.min(620, newCount))
+      })
+    }
+
+    const interval = setInterval(updateViewerCount, 3000 + Math.random() * 2000)
+
+    return () => clearInterval(interval)
   }, [])
 
   return (
@@ -52,7 +69,20 @@ export default function GelenksResetPage() {
           />
         </div>
 
-        <p className="text-center text-gray-600 mb-12">Ich bin froh, etwas mit dir zu teilen</p>
+        <div className="text-center mb-12">
+          <p className="text-gray-700 font-medium flex items-center justify-center gap-2">
+            <span className="inline-flex items-center gap-1">
+              <span className="relative flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+              </span>
+            </span>
+            <span className="text-lg">
+              <span className="font-bold text-red-600 transition-all duration-500">{viewerCount}</span> Die Leute
+              schauen jetzt zu...
+            </span>
+          </p>
+        </div>
 
         {/* Doctor Section */}
         <div className="bg-gray-100 rounded-lg p-8 mb-12">
